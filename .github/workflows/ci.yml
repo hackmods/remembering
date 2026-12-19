@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+
+  # The same steps as docs/deploying.md, so the instructions stay true.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start it the way the guide says
+        run: |
+          cp .env.example .env
+          sed -i 's|^PUBLIC_URL=.*|PUBLIC_URL=http://localhost|; s|^ADMIN_EMAILS=.*|ADMIN_EMAILS=owner@example.test|' .env
+          docker compose up -d --build --wait --wait-timeout 180
+      - name: It answers, and an owner can get in
+        run: |
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 2 http://localhost/ | grep "This memorial is being set up"
+          docker compose exec -T memorial node scripts/sign-in-link.js | grep "http://localhost/auth/verify?t="
+      - name: The photo, video and voice tools are in the image
+        run: |
+          docker compose logs memorial | tee log.txt
+          grep "ffmpeg yes" log.txt
+          ! grep "MISSING" log.txt
+      - name: Show the logs
+        if: failure()
+        run: docker compose logs

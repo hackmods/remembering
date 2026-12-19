@@ -1,0 +1,104 @@
+/* The book. Page size and margins are set inline by lib/book.js for the chosen trim. */
+
+@font-face { font-family: "Fraunces"; font-weight: 400; font-style: normal; src: url(/fonts/fraunces-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 400; font-style: italic; src: url(/fonts/fraunces-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 600; font-style: normal; src: url(/fonts/fraunces-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 900; font-style: normal; src: url(/fonts/fraunces-latin-900-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; src: url(/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; src: url(/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); }
+
+:root { --ink: #1e1611; --red: #9e2019; --muted: #5d4c41; }
+
+@page {
+  @bottom-center { content: counter(page); font: 400 9pt "Atkinson Hyperlegible", sans-serif; color: #5d4c41; }
+}
+/* The left-hand running head is the book's title: lib/book.js sets it inline, from Settings. */
+@page :right { @top-right { content: string(chapter); font: italic 400 8.5pt Fraunces, serif; color: #5d4c41; } }
+@page front { @bottom-center { content: none; } @top-left { content: none; } @top-right { content: none; } }
+@page chapter:first { @top-left { content: none; } @top-right { content: none; } }
+/* A page left blank to start something on the right stays truly blank. */
+@page :blank { @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+/* lib/book.js has its own @page :left/:right (the margins), so Paged.js writes the running-head rules again
+   after the :blank ones and they win. This plain rule keeps blank pages blank anyway. */
+.pagedjs_blank_page .pagedjs_margin-content::after { content: none !important; }
+
+html { font: 400 10.5pt/1.5 Fraunces, Georgia, serif; color: var(--ink); }
+/* Larger type (Exports → Preview): for readers who find small print hard. */
+.book--large { font-size: 12.5pt; }
+body { margin: 0; }
+h1, h2, h3 { font-weight: 600; line-height: 1.15; }
+
+.front { page: front; break-after: page; }
+.title-page { text-align: center; padding-top: 8%; }
+/* The portrait whole, as on the site: never cropped, so a memorial card with a name on it still reads. */
+.frontispiece { margin: 0 auto 1.5em; }
+.frontispiece img { width: auto; height: auto; max-width: 72%; max-height: 3.4in; }
+.title-page__title { font: 900 32pt/1 Fraunces, serif; margin: 0 0 .3em; }
+.title-page__sub { font: italic 400 13pt/1.35 Fraunces, serif; margin: 0 2em 2em; }
+.title-page__names { font: 400 11pt/1.5 "Atkinson Hyperlegible", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.copyright { font: 400 8.5pt/1.5 "Atkinson Hyperlegible", sans-serif; color: var(--muted); display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.copyright p { margin: 0 0 .8em; }
+.copyright__note p { margin: 0 0 .8em; }
+.dedication { text-align: center; font-style: italic; font-size: 12pt; padding-top: 30%; }
+.toc h2, .foreword h2, .people h2 { font-size: 18pt; margin: 2em 0 1.2em; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { margin: 0 0 .6em; }
+.toc a { color: inherit; text-decoration: none; display: flex; align-items: baseline; gap: .4em; }
+/* Paged.js has no leader(): a dotted rule fills the gap, and the page number comes after it. */
+.toc__dots { flex: 1; border-bottom: .75pt dotted #8a8178; transform: translateY(-.3em); }
+.toc a::after { content: target-counter(attr(href), page); }
+.foreword { page: auto; break-after: page; }
+.foreword p { text-indent: 0; margin: 0 0 .8em; }
+
+/* Chapters */
+/* Chapters start on the next page. The "right-hand page" setting (book--recto) is the print habit,
+   which leaves a blank page wherever the chapter before ends on a right-hand page. */
+/* Keep `page` before `break-before`: Paged.js reads them in order, and if the break comes first it
+   decides the named page will break anyway, drops the break, and then two chapters share a page. */
+.chapter { page: chapter; break-before: page; }
+/* Settings → "start each chapter on a right-hand page": lib/book.js adds .recto to these. */
+.recto { break-before: right; }
+/* The running head on right-hand pages. One rule only: Paged.js keeps a single selector per string name. */
+.chapter__title, .people h2 { string-set: chapter content(text); }
+.chapter__opener { break-after: avoid; padding-top: 22%; margin-bottom: 2.5em; text-align: center; }
+.chapter__title { font: 900 24pt/1.05 Fraunces, serif; margin: .1em 0 .2em; }
+.chapter__num { font: 700 8.5pt "Atkinson Hyperlegible", sans-serif; letter-spacing: .25em; text-transform: uppercase; color: var(--red); margin: 0; }
+.chapter__ornament { text-align: center; color: var(--red); font-size: 12pt; margin: .3em 0; }
+
+/* Memories */
+.memory { margin: 0 0 1.6em; }
+.memory + .memory::before { content: "✦"; display: block; text-align: center; color: var(--red); font-size: 9pt; margin: -.4em 0 1.2em; }
+.memory__title { font-size: 13pt; margin: 0 0 .4em; break-after: avoid; }
+.memory__body p { margin: 0; text-indent: 1.2em; orphans: 2; widows: 2; hyphens: auto; }
+.memory__body p:first-child { text-indent: 0; }
+.photo { margin: 1em 0; break-inside: avoid; text-align: center; position: relative; }
+.photo img { max-width: 100%; height: auto; max-height: 5.2in; }
+.photo--tall img { max-height: 5.6in; }
+.photo figcaption { font: italic 400 8.5pt/1.4 Fraunces, serif; color: var(--muted); margin-top: .4em; }
+.transcript { margin: .8em 0 0; padding-left: .9em; border-left: .75pt solid #b9b2a6; }
+.transcript__label { font: 700 7.5pt/1.3 "Atkinson Hyperlegible", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 .35em; }
+.transcript p { margin: 0 0 .45em; font-style: italic; orphans: 2; widows: 2; }
+.sig { text-align: right; font: 400 9.5pt/1.4 "Atkinson Hyperlegible", sans-serif; margin: .7em 0 0; break-before: avoid; }
+.sig__name { font-weight: 700; }
+.sig__where { color: var(--muted); }
+.listen { display: flex; gap: .9em; align-items: center; margin: .8em 0 0 auto; width: fit-content; max-width: 100%; break-inside: avoid;
+  font: 400 8.5pt/1.35 "Atkinson Hyperlegible", sans-serif; border: .5pt solid #b9a995; border-radius: 4pt; padding: .5em .7em; }
+.listen p { margin: 0; }
+.listen__url { font-weight: 700; word-break: break-all; }
+.qr { width: .8in; height: .8in; flex: none; }
+
+/* Back matter */
+.back { break-before: page; }
+.people ul { list-style: none; padding: 0; columns: 2; column-gap: 1.5em; font-size: 9.5pt; }
+.people li { break-inside: avoid; margin: 0 0 .3em; }
+.people__pages a { color: inherit; text-decoration: none; }
+.people__pages a::after { content: target-counter(attr(href), page); }
+.colophon { page: front; text-align: center; padding-top: 35%; font-style: italic; }
+
+/* Print check: photos too small to print sharply. */
+.book--check .photo--lowdpi img { outline: 3pt solid #e07a00; }
+.lowdpi-badge { position: absolute; top: .3em; left: .3em; background: #e07a00; color: #fff; font: 700 7pt sans-serif; padding: .2em .5em; border-radius: 3pt; }
+
+a { color: inherit; }
+
+/* The on-screen preview styles are added by public/js/book.js after layout (Paged.js rewrites stylesheets). */

@@ -1,0 +1,46 @@
+{
+  "name": "remembering",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A memorial site that friends and family can run themselves: memories, photos, videos and voice memos of someone they loved, kept as a site, a book and an archive.",
+  "license": "MIT",
+  "author": "hackmods and contributors",
+  "homepage": "https://github.com/hackmods/remembering#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hackmods/remembering.git"
+  },
+  "bugs": "https://github.com/hackmods/remembering/issues",
+  "keywords": [
+    "memorial",
+    "tribute",
+    "self-hosted",
+    "archive",
+    "sqlite",
+    "node"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node scripts/dev.js",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check.js",
+    "vendor": "node scripts/vendor.js",
+    "book": "node scripts/make-book.js",
+    "a11y": "node scripts/a11y.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/fraunces": "^5.3.2",
+    "axe-core": "^4.14.1",
+    "pagedjs": "^0.4.3",
+    "playwright-core": "^1.66.0"
+  }
+}

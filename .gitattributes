@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.heic binary
+*.mov binary
+*.mp4 binary
+*.m4a binary
+*.webm binary
+*.ps1 text eol=crlf

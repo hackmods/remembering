@@ -1,0 +1,14 @@
+name: An idea
+description: Suggest something that would help
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Who would it help, and with what?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you have in mind?

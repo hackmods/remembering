@@ -1,0 +1,27 @@
+name: Something isn't working
+description: Tell us about a problem
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out names, photos and memories of real people. For a security problem, use the Security tab instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+  - type: input
+    id: where
+    attributes:
+      label: Device and browser
+      placeholder: iPhone, Safari
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log, if you run the site
+      render: text

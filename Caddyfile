@@ -1,0 +1,6 @@
+{$PUBLIC_URL} {
+	reverse_proxy memorial:3000 {
+		# The app limits each visitor by this address, so it must come from here and not from the visitor.
+		header_up X-Real-IP {remote_host}
+	}
+}

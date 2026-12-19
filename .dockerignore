@@ -1,0 +1,17 @@
+node_modules
+.git
+.github
+.claude
+*.tar
+*.md
+docs
+data
+data-*
+exports-local
+backup-local
+test-results
+.env
+.env.*
+compose*.yaml
+Caddyfile
+test
