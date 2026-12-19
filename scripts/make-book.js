@@ -20,8 +20,8 @@ const USAGE = `Usage: node scripts/make-book.js [options]
   --browser <path>    Path to chrome.exe / msedge.exe if neither is found automatically
   --help              Show this help
 
-Uses the Edge or Chrome already installed on this PC. Upload the result in
-Admin -> Exports -> Book PDF.`;
+Uses the Edge or Chrome already installed on this computer. Upload the result in
+Admin -> Book & exports.`;
 
 function parseArgs(argv) {
   const o = {};
@@ -156,7 +156,7 @@ async function main() {
     await page.pdf({ path: out, preferCSSPageSize: true, printBackground: true, timeout: 0 });
     const mb = fs.statSync(out).size / (1024 * 1024);
     console.log(`Saved ${out} (${mb.toFixed(1)} MB)`);
-    console.log("Upload it in Admin \u2192 Exports \u2192 Book PDF so it's kept with the archive.");
+    console.log("Upload it in Admin \u2192 Book & exports so it's kept with the archive.");
 
     if (args.cover) {
       if (trim === 'letter') {

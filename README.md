@@ -19,6 +19,8 @@ A memorial site that friends and family can run themselves. People share memorie
 |---|---|---|
 | ![Memories laid out as cards, with filters by chapter](docs/images/wall.jpg) | <img src="docs/images/share-phone.jpg" width="220" alt="The share form on a phone, with a box to write in"> | ![A list of memories waiting to be approved](docs/images/moderate.jpg) |
 
+![Two facing pages of the printed book, with memories under chapter titles and a picture of two beehives](docs/images/book.jpg)
+
 ## Try it on your computer
 
 You need [Node.js](https://nodejs.org) 24.
