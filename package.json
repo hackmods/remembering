@@ -37,10 +37,10 @@
     "yazl": "^3.3.1"
   },
   "devDependencies": {
-    "@fontsource/atkinson-hyperlegible": "^5.3.1",
-    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/atkinson-hyperlegible": "^6.0.0",
+    "@fontsource/fraunces": "^6.0.2",
     "axe-core": "^4.14.1",
-    "pagedjs": "^0.4.3",
-    "playwright-core": "^1.66.0"
+    "pagedjs": "^0.5.0",
+    "playwright-core": "^1.66.1"
   }
 }
